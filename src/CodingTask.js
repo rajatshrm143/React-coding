@@ -17,4 +17,34 @@ const Timer = () => {
   return <h1>Time left: {seconds} seconds</h1>;
 };
 
-export { Timer };
+const FetchData = () => {
+  const [data,setData] = useState();
+
+  useContext(()=>{
+    fetch("http://callingAPIfromBackend")
+    .then(response => response.json())
+    .then(data => setData(data));
+  },[]);
+
+  return (
+    <div>
+      <code>
+        {data ? <pre>{JSON.stringify(data)}</pre> : <p>Loading</p>}
+      </code>
+    </div>
+  )
+}
+
+const Counter = ()=> {
+  const [num,setNum] = useState(0);
+
+  return(
+    <div>
+      Current Number : {num}
+      <button onClick={()=> setNum(num+1)}>+</button>
+      <button onClick={()=> setNum(num-1)}>-</button>
+    </div>
+  )
+}
+
+export { Timer, FetchData, Counter };
